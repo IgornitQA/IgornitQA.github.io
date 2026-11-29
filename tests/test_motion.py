@@ -9,19 +9,18 @@ def test_reduced_motion_shows_final_state_immediately(page, open_page):
     open_page("/")
 
     assert "motion" not in (page.locator("html").get_attribute("class") or "")
-    expect(page.locator(".run-state b")).to_have_text("3 passed")
+    expect(page.locator(".run-rows > div").last).to_have_css("opacity", "1")
     last_tc = page.locator(".tc").last
     assert last_tc.evaluate("el => getComputedStyle(el.querySelector('dt'), '::before').opacity") == "1"
 
 
-def test_run_summary_finishes_as_passed(page, open_page):
+def test_run_summary_finishes_visible(page, open_page):
     open_page("/")
     assert "motion" in page.locator("html").get_attribute("class")
 
     page.locator(".run-summary").scroll_into_view_if_needed()
 
     expect(page.locator(".run-summary")).to_have_class("wrap run-summary is-run")
-    expect(page.locator(".run-state b")).to_have_text("3 passed", timeout=4000)
     expect(page.locator(".run-rows > div").last).to_have_css("opacity", "1", timeout=4000)
 
 

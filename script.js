@@ -41,17 +41,11 @@ if (copyButton && copyStatus) {
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (!reduceMotion && "IntersectionObserver" in window) {
   document.documentElement.classList.add("motion");
-  const runState = document.querySelector(".run-state b");
-  const finalState = runState ? runState.textContent : "";
-  if (runState) runState.textContent = "running…";
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add("is-run");
       observer.unobserve(entry.target);
-      if (entry.target.classList.contains("run-summary") && runState) {
-        window.setTimeout(() => { runState.textContent = finalState; }, 1500);
-      }
     });
   }, { threshold: 0.35 });
   document.querySelectorAll(".run-summary, .tc, .chain").forEach((element) => observer.observe(element));

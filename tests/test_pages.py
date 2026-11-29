@@ -35,7 +35,7 @@ def test_every_case_page_is_linked_from_main(open_page):
     assert not orphans, f"страницы кейсов без ссылки с главной: {orphans}"
 
 
-ROLE = "Инженер по тестированию (QA Engineer)"
+ROLE = "Инженер по тестированию (Middle QA Engineer)"
 QA_STUDIO = "ручное тестирование (2025), автоматизация на Python (2026)."
 
 
@@ -44,14 +44,18 @@ def test_headline_matches_experience_grade(open_page):
     body = page.locator("body").inner_text()
 
     assert ROLE in page.title()
-    assert page.locator(".hero-role").inner_text() == f"{ROLE} · финтех"
+    assert page.locator(".hero-role").inner_text() == f"{ROLE} · API, SQL, Python/pytest"
     assert "QA Automation Engineer" not in page.title()
     assert "QA Automation Engineer" not in body
     assert "Junior QA Engineer" in body
     assert "Беларусь" in page.locator(".hero-portrait figcaption").inner_text()
     assert "Краснодар" not in body
     assert "Добавил 20 сценариев к 13 существующим" in page.locator(".run-summary").inner_text()
-    assert "QA Engineer" in page.locator(".role").inner_text()
+    assert "Middle QA Engineer" == page.locator(".role").inner_text()
+    assert "Добавил 20 сценариев к 13 существующим" in page.locator(".hero-statement").inner_text()
+    api_case = page.get_by_role("link", name="Посмотреть API-кейс")
+    assert api_case.get_attribute("href").split("?")[0] == "cases/api-regression.html"
+    assert page.locator(".hero-actions a[download]").count() == 1
 
 
 def test_github_link_is_on_first_screen_and_in_contacts(open_page):

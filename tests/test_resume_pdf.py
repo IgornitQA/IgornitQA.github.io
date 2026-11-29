@@ -26,9 +26,11 @@ def test_resume_copy_matches_site(open_page, base_url):
     _, text = _resume_text(page, base_url)
     flat = re.sub(r"\s+", " ", text)
 
-    role = page.locator(".hero-role").inner_text().split(" · ", 1)[0]
+    role = page.locator(".hero-role").inner_text()
     location = page.locator(".hero-portrait figcaption").inner_text().split(" · ", 1)[0]
-    assert role == "Инженер по тестированию (QA Engineer)" and role in flat
+    assert role in flat
+    assert "Middle QA Engineer" in role
+    assert len(flat.split()) <= 330, "PDF перегружен; оставьте подробности в кейсах"
     assert location == "Беларусь" and location in flat
     assert "Краснодар" not in flat
     assert "добавил 20 сценариев к 13 существующим" in flat.lower()
