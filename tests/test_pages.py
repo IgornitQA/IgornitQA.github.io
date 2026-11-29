@@ -35,8 +35,7 @@ def test_every_case_page_is_linked_from_main(open_page):
     assert not orphans, f"страницы кейсов без ссылки с главной: {orphans}"
 
 
-ROLE = "QA Engineer (Automation, Python)"
-CAREER_CHANGE = "С июня 2020 по январь 2025 работал фриланс-фотографом, а с апреля 2025 перешёл в тестирование."
+ROLE = "Инженер по тестированию (QA Engineer)"
 QA_STUDIO = "ручное тестирование (2025), автоматизация на Python (2026)."
 
 
@@ -49,6 +48,9 @@ def test_headline_matches_experience_grade(open_page):
     assert "QA Automation Engineer" not in page.title()
     assert "QA Automation Engineer" not in body
     assert "Junior QA Engineer" in body
+    assert "Беларусь" in page.locator(".hero-portrait figcaption").inner_text()
+    assert "Краснодар" not in body
+    assert "Добавил 20 сценариев к 13 существующим" in page.locator(".run-summary").inner_text()
     assert "QA Engineer" in page.locator(".role").inner_text()
 
 
@@ -59,7 +61,7 @@ def test_github_link_is_on_first_screen_and_in_contacts(open_page):
     assert page.locator(f"#contact a[href='{github}']").count() == 1
 
 
-def test_education_block_matches_resume_source(open_page):
+def test_education_block_focuses_on_qa(open_page):
     page = open_page("/")
     block = page.locator("#education")
 
@@ -67,7 +69,7 @@ def test_education_block_matches_resume_source(open_page):
     text = block.inner_text()
     assert "QA Studio" in text
     assert QA_STUDIO in text
-    assert CAREER_CHANGE in text
+    assert "фриланс-фотографом" not in text
     assert "ПУ-60" not in text
     assert "секретарь-референт" not in text
 
