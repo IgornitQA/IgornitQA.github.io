@@ -31,8 +31,8 @@ RULE = HexColor("#E6EBE7")
 FOOTER = HexColor("#9AA7A2")
 
 NAME = "Игорь Ниточкин"
-HEADLINE = "Инженер по тестированию (QA Engineer)"
-FOOTER_TEXT = f"{NAME} · Инженер по тестированию (QA Engineer)"
+HEADLINE = "Инженер по тестированию (Middle QA Engineer) · API, SQL, Python/pytest"
+FOOTER_TEXT = f"{NAME} · Middle QA Engineer"
 
 CONTACTS = [
     "Беларусь · UTC+3 · Удалённая работа",
@@ -45,50 +45,40 @@ CONTACTS = [
 ]
 
 ABOUT = (
-    "QA Engineer в финтехе с апреля 2025 года. Тестирую REST API, выплаты и интеграции: "
-    "проверяю контракты и состояние данных по SQL, локализую дефекты по HTTP-запросам и логам. "
-    "Пишу API- и UI-автотесты на Python, pytest и Playwright. Также тестирую Web, Android, регистрацию и KYC."
+    "QA в финтехе с апреля 2025 года. Тестирую REST API, выплаты и интеграции. "
+    "Локализую дефекты по HTTP-запросам, SQL и логам. Пишу API- и UI-автотесты на Python."
 )
 
 KEY_RESULTS = [
-    ("API-регресс:", " добавил 20 сценариев к 13 существующим; проверяю контракты API и постусловия в БД."),
-    ("E2E регистрации:", " сократил время одного сценария на тестовом стенде с 85 до 43–45 с."),
-    ("Интеграции:", " самостоятельно тестирую крупные блоки: выплаты, банковские и налоговые сценарии."),
+    ("API-регресс:", " добавил 20 сценариев к 13 существующим; проверяю контракты ответов и состояние в БД."),
+    ("E2E регистрации:", " сократил время одного сценария с 85 до 43–45 с на тестовом стенде."),
+    ("Тестовая документация:", " собрал базу из 100+ кейсов и инициировал переход на Test IT."),
 ]
 
 COMPANY = "QUGO"
 ROLES = [
-    ("QA Engineer (Middle)", "{PROMOTED} — настоящее время"),
+    ("Middle QA Engineer", "{PROMOTED} — настоящее время"),
     ("Junior QA Engineer", "Апрель 2025 — {PROMOTED_LOWER}"),
 ]
 PROMOTED = "Октябрь 2026"
-COMPANY_DESCRIPTION = (
-    "Финтех-платформа для выплат самозанятым. Работаю с банковскими "
-    "и налоговыми интеграциями: регистрацией, проверками статусов в ФНС, выплатами, реестрами "
-    "и документооборотом."
-)
+COMPANY_DESCRIPTION = "Финтех-платформа для выплат самозанятым."
 
 ACHIEVEMENTS = [
-    ("Тестирование продукта:", "ревью требований, тест-дизайн, Web/Android, REST API, проверки БД, регресс и smoke. Участвовал в запуске KYC и тестировании приложения заказчика."),
-    ("Расследование дефектов:", "анализ HTTP-запросов, состояния данных и логов; локализация причины и описание воспроизводимых сценариев для разработки."),
-    ("E2E на production:", "настроил проверки регистрации и авторизации через CI, с ограничением запуска, синтетическими данными и очисткой тестовых пользователей для снижения рисков."),
-    ("API-автоматизация:", "фикстуры, изоляция данных, Pydantic-контракты, SQL-постусловия, маскирование секретов в Allure."),
-    ("Инфраструктура тестов:", "перевёл проект на uv, обновил Docker и GitLab CI, подключил JUnit-отчёты в merge request. Командный регресс — 220 автотестов."),
-    ("Тестовая документация:", "создал базу из 100+ кейсов и инициировал переход на Test IT; разработал Happy Path Bot для подготовки черновиков, проверки дублей и связи с задачей."),
+    ("API и интеграции:", "выплаты, регистрация и KYC; проверки REST API и состояния данных, анализ логов."),
+    ("Автотесты на Python:", "pytest, Playwright, фикстуры и изоляция тестовых данных; контракты на Pydantic."),
+    ("Регресс и smoke:", "тестирую Web и Android; настроил запуск smoke регистрации и авторизации через CI."),
 ]
 
 SKILLS = [
-    ("Тестирование", "Ручное, функциональное, интеграционное, регрессионное, smoke, Web, Android, REST API, Postman, Swagger / OpenAPI, DevTools."),
-    ("Данные и диагностика", "SQL, PostgreSQL, MySQL, OpenSearch, Graylog, Grafana, Loki."),
-    ("Тест-дизайн", "Анализ требований, таблицы решений, классы эквивалентности, граничные значения, переходы состояний, тест-кейсы, баг-репорты."),
-    ("Автоматизация", "Python, pytest, Playwright (UI/API), Pydantic, Allure, Git, GitLab CI, Docker, uv."),
-    ("Процесс", "Test IT, Яндекс Трекер, Яндекс Вики, Figma; AI-инструменты для ревью и диагностики."),
+    ("API и тест-дизайн", "REST API, Postman, Swagger / OpenAPI, DevTools, Test IT."),
+    ("Данные и логи", "SQL, PostgreSQL, MySQL, Graylog, OpenSearch, Grafana, Loki."),
+    ("Автоматизация и CI", "Python, pytest, Playwright, Pydantic, Allure, GitLab CI, Docker, uv."),
 ]
 
 EDUCATION = [
     ("QA Studio", "ручное тестирование (2025), автоматизация на Python (2026)."),
     ("Образование", "среднее специальное."),
-    ("Английский", "A1 — читаю техническую документацию, разговорный — базовый."),
+    ("Английский", "A1, читаю техническую документацию."),
 ]
 
 
@@ -109,18 +99,18 @@ def _font_files() -> tuple[Path, Path, str, str]:
 
 
 def _styles(font: str, font_bold: str) -> dict[str, ParagraphStyle]:
-    base = ParagraphStyle("base", fontName=font, fontSize=9.2, leading=11.9, textColor=INK)
+    base = ParagraphStyle("base", fontName=font, fontSize=11, leading=15, textColor=INK)
     return {
         "name": ParagraphStyle("name", base, fontName=font_bold, fontSize=25, leading=29),
         "headline": ParagraphStyle("headline", base, fontSize=12.5, leading=17, textColor=ACCENT, spaceBefore=2),
-        "meta": ParagraphStyle("meta", base, fontSize=8.8, leading=14, textColor=MUTED),
-        "section": ParagraphStyle("section", base, fontName=font_bold, fontSize=10, textColor=ACCENT,
+        "meta": ParagraphStyle("meta", base, fontSize=9.5, leading=15, textColor=MUTED),
+        "section": ParagraphStyle("section", base, fontName=font_bold, fontSize=11, textColor=ACCENT,
                                   spaceBefore=4, spaceAfter=2.5),
         "company": ParagraphStyle("company", base, fontName=font_bold, fontSize=11.5, leading=15),
-        "role": ParagraphStyle("role", base, fontSize=9, leading=12, textColor=MUTED),
+        "role": ParagraphStyle("role", base, fontSize=10, leading=14, textColor=MUTED),
         "body": base,
         "bullet": ParagraphStyle("bullet", base, leftIndent=9, firstLineIndent=-9, spaceBefore=1.8),
-        "small": ParagraphStyle("small", base, fontSize=8.8, leading=11.8, textColor=MUTED),
+        "small": ParagraphStyle("small", base, fontSize=9.5, leading=13, textColor=MUTED),
     }
 
 
