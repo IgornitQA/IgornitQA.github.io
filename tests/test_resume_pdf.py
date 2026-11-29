@@ -21,14 +21,20 @@ def test_resume_pdf_is_valid(page, base_url):
     assert "Ниточкин" in text
 
 
-def test_resume_copy_matches_site(page, base_url):
+def test_resume_copy_matches_site(open_page, base_url):
+    page = open_page("/")
     _, text = _resume_text(page, base_url)
     flat = re.sub(r"\s+", " ", text)
 
-    assert "QA Engineer (Automation, Python)" in flat
+    role = page.locator(".hero-role").inner_text().split(" · ", 1)[0]
+    location = page.locator(".hero-portrait figcaption").inner_text().split(" · ", 1)[0]
+    assert role == "Инженер по тестированию (QA Engineer)" and role in flat
+    assert location == "Беларусь" and location in flat
+    assert "Краснодар" not in flat
+    assert "добавил 20 сценариев к 13 существующим" in flat.lower()
     assert "QA Automation Engineer" not in flat
     assert "QA Studio: ручное тестирование (2025), автоматизация на Python (2026)." in flat
-    assert "С июня 2020 по январь 2025 работал фриланс-фотографом, а с апреля 2025 перешёл в тестирование." in flat
+    assert "фриланс-фотографом" not in flat
     assert "ПУ-60" not in flat
     assert "секретарь-референт" not in flat
     assert "github.com/IgornitQA" in flat or "IgornitQA" in flat
