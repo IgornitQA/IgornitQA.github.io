@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import io
 import re
+from urllib.parse import urljoin
 
 from pypdf import PdfReader
 
@@ -23,13 +24,13 @@ def test_resume_pdf_is_valid(page, base_url):
 
 def test_resume_copy_matches_site(open_page, base_url):
     page = open_page("/")
-    _, text = _resume_text(page, base_url)
+    reader, text = _resume_text(page, base_url)
     flat = re.sub(r"\s+", " ", text)
 
     role = page.locator(".hero-role").inner_text()
     location = page.locator(".hero-portrait figcaption").inner_text().split(" · ", 1)[0]
     assert role in flat
-    assert "Middle QA Engineer" in role
+    assert "Middle QA" in role
     assert len(flat.split()) <= 330, "PDF перегружен; оставьте подробности в кейсах"
     assert location == "Беларусь" and location in flat
     assert "Краснодар" not in flat
@@ -40,6 +41,14 @@ def test_resume_copy_matches_site(open_page, base_url):
     assert "ПУ-60" not in flat
     assert "секретарь-референт" not in flat
     assert "github.com/IgornitQA" in flat or "IgornitQA" in flat
+
+    canonical = page.locator("link[rel='canonical']").get_attribute("href")
+    case_path = page.locator(".case-card").first.get_attribute("href").split("?")[0]
+    link_targets = {
+        annotation.get_object().get("/A", {}).get("/URI")
+        for annotation in reader.pages[0].get("/Annots", [])
+    }
+    assert urljoin(canonical, case_path) in link_targets
 
 
 def test_resume_contacts_match_site(open_page, base_url):

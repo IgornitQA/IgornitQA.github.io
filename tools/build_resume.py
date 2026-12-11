@@ -1,4 +1,4 @@
-"""Собирает resume.pdf из текста ниже. Версия 2026-11-23: профиль QA Engineer, коммерческий опыт и измеримые результаты.
+"""Собирает resume.pdf из текста ниже.
 
 Запуск из корня репозитория:
     uv run --no-project --with reportlab python tools/build_resume.py
@@ -31,8 +31,8 @@ RULE = HexColor("#E6EBE7")
 FOOTER = HexColor("#9AA7A2")
 
 NAME = "Игорь Ниточкин"
-HEADLINE = "Инженер по тестированию (Middle QA Engineer) · API, SQL, Python/pytest"
-FOOTER_TEXT = f"{NAME} · Middle QA Engineer"
+HEADLINE = "Инженер по тестированию (Middle QA)"
+FOOTER_TEXT = f"{NAME} · Middle QA"
 
 CONTACTS = [
     "Беларусь · UTC+3 · Удалённая работа",
@@ -45,8 +45,8 @@ CONTACTS = [
 ]
 
 ABOUT = (
-    "QA в финтехе с апреля 2025 года. Тестирую REST API, выплаты и интеграции. "
-    "Локализую дефекты по HTTP-запросам, SQL и логам. Пишу API- и UI-автотесты на Python."
+    "Тестирую финтех-продукт с апреля 2025 года. Работаю с выплатами и интеграциями. "
+    "Проверяю REST API и данные в БД, локализую дефекты по SQL и логам."
 )
 
 KEY_RESULTS = [
@@ -64,9 +64,10 @@ PROMOTED = "Октябрь 2026"
 COMPANY_DESCRIPTION = "Финтех-платформа для выплат самозанятым."
 
 ACHIEVEMENTS = [
-    ("API и интеграции:", "выплаты, регистрация и KYC; проверки REST API и состояния данных, анализ логов."),
-    ("Автотесты на Python:", "pytest, Playwright, фикстуры и изоляция тестовых данных; контракты на Pydantic."),
-    ("Регресс и smoke:", "тестирую Web и Android; настроил запуск smoke регистрации и авторизации через CI."),
+    ("Выплаты и интеграции:", "проверяю реестры и банковские сценарии. "
+     '<nobr><a href="https://igornitqa.github.io/cases/payout-investigation.html" color="#287465"><u>Кейс по выплатам</u></a>.</nobr>'),
+    ("Регресс и smoke:", "тестирую Web и Android, регистрацию и KYC. Настроил запуск smoke регистрации и авторизации через CI."),
+    ("Автотесты на Python:", "пишу API- и UI-тесты на pytest и Playwright. Использую фикстуры и контракты на Pydantic."),
 ]
 
 SKILLS = [
@@ -102,7 +103,7 @@ def _styles(font: str, font_bold: str) -> dict[str, ParagraphStyle]:
     base = ParagraphStyle("base", fontName=font, fontSize=11, leading=15, textColor=INK)
     return {
         "name": ParagraphStyle("name", base, fontName=font_bold, fontSize=25, leading=29),
-        "headline": ParagraphStyle("headline", base, fontSize=12.5, leading=17, textColor=ACCENT, spaceBefore=2),
+        "headline": ParagraphStyle("headline", base, fontName=font_bold, fontSize=14, leading=18, textColor=ACCENT, spaceBefore=2),
         "meta": ParagraphStyle("meta", base, fontSize=9.5, leading=15, textColor=MUTED),
         "section": ParagraphStyle("section", base, fontName=font_bold, fontSize=11, textColor=ACCENT,
                                   spaceBefore=4, spaceAfter=2.5),
@@ -150,14 +151,14 @@ def build(out: Path | None = None) -> Path:
         HRFlowable(width="100%", thickness=0.8, color=RULE, spaceBefore=2, spaceAfter=0),
         Paragraph("О СЕБЕ", s["section"]),
         Paragraph(ABOUT, s["body"]),
-        Paragraph("КЛЮЧЕВЫЕ РЕЗУЛЬТАТЫ", s["section"]),
-        *[Paragraph(f"- <b>{lead}</b>{_nbsp(text)}", s["bullet"]) for lead, text in KEY_RESULTS],
         Paragraph("ОПЫТ", s["section"]),
         Paragraph(COMPANY, s["company"]),
         *[Paragraph(role, s["role"]) for role in roles],
         Spacer(1, 3),
         Paragraph(COMPANY_DESCRIPTION, s["body"]),
         *[Paragraph(f"- <b>{lead}</b> {_nbsp(text)}" if text else f"- <b>{lead}</b>", s["bullet"]) for lead, text in ACHIEVEMENTS],
+        Paragraph("КЛЮЧЕВЫЕ РЕЗУЛЬТАТЫ", s["section"]),
+        *[Paragraph(f"- <b>{lead}</b>{_nbsp(text)}", s["bullet"]) for lead, text in KEY_RESULTS],
         Paragraph("ИНСТРУМЕНТЫ И НАВЫКИ", s["section"]),
         *[Paragraph(f"<b>{group}:</b> {items}", s["body"]) for group, items in SKILLS],
         Paragraph("ОБРАЗОВАНИЕ И РАЗВИТИЕ", s["section"]),
@@ -166,9 +167,9 @@ def build(out: Path | None = None) -> Path:
     doc = SimpleDocTemplate(
         str(destination), pagesize=A4,
         leftMargin=15 * mm, rightMargin=15 * mm, topMargin=9 * mm, bottomMargin=9 * mm,
-        title=f"{NAME} — Инженер по тестированию (QA Engineer)",
+        title=f"{NAME} — {HEADLINE}",
         author=NAME,
-        subject="Web, API, автоматизация на Python",
+        subject="Финтех, выплаты и интеграции, REST API, SQL",
         invariant=1,
     )
     doc.build(story, onFirstPage=draw_footer, onLaterPages=draw_footer)
