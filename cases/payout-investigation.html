@@ -5,40 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Кейс Игоря Ниточкина о проверке выплаты по реестру: от приёма чека до поиска связанной банковской операции.">
   <meta name="theme-color" content="#f4f5f6">
-  <meta property="og:title" content="Диагностика выплаты после приёма чека · Игорь Ниточкин">
+  <meta property="og:title" content="Чек принят. Что с выплатой? · Игорь Ниточкин">
   <meta property="og:description" content="Как проследил выплату от строки реестра до банковского этапа.">
   <meta property="og:type" content="article">
   <link rel="canonical" href="https://igornitqa.github.io/cases/payout-investigation.html">
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=20261211-1">
+  <link rel="stylesheet" href="../styles.css?v=20261212-1">
   <script src="../script.js?v=20261129-2" defer></script>
-  <title>Диагностика выплаты после приёма чека · Игорь Ниточкин</title>
+  <title>Чек принят. Что с выплатой? · Игорь Ниточкин</title>
 </head>
 <body class="case-page">
   <a class="skip-link" href="#main">К содержимому</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html" aria-label="Игорь Ниточкин, на главную"><span class="brand-mark"><abbr title="Инициалы: Игорь Ниточкин">ин.</abbr></span><span>Игорь Ниточкин</span></a>
-      <a class="case-back" href="../index.html#contact">Связаться <span aria-hidden="true">↗︎</span></a>
+      <a class="case-back" href="../index.html#contact">Связаться</a>
     </div>
   </header>
   <main id="main" class="wrap">
     <section class="case-hero" aria-labelledby="case-title">
       <a class="breadcrumb" href="../index.html#case">← К портфолио</a>
       <p class="eyebrow">КЕЙС / ТЕСТИРОВАНИЕ ИНТЕГРАЦИЙ</p>
-      <h1 id="case-title">Диагностика выплаты после приёма чека<span class="name-dot">.</span></h1>
-      <p class="case-lead">В ходе проверки выплаты по реестру чек приняли. Я проследил выплату дальше и проверил, появилась ли связанная банковская операция.</p>
+      <h1 id="case-title">Чек принят. Что с выплатой<span class="name-dot">?</span></h1>
+      <p class="case-lead">Система приняла чек. По идентификатору выплаты я нашёл внутренний перевод, но к концу прогона связанной банковской операции так и не увидел.</p>
     </section>
     <div class="article-layout">
       <nav class="article-toc" aria-label="Содержание кейса">
         <a href="#context">Задача</a>
         <a href="#checks">Ход проверки</a>
         <a href="#result">Вывод</a>
+        <a href="#next">Что проверил бы дальше</a>
       </nav>
       <article class="case-article">
         <section id="context">
           <h2>Задача</h2>
-          <p>Проверял выплату исполнителю по реестру. Приём чека завершает один этап, после которого начинается банковская часть. Чтобы понять, как далеко дошла выплата, нужно было проследить одну и ту же операцию через оба этапа.</p>
+          <p>Нужно было понять, дошла ли конкретная выплата исполнителю до банковского этапа. Для этого важно было связать чек и перевод с одной и той же выплатой.</p>
         </section>
         <section id="checks">
           <h2>Ход проверки</h2>
@@ -53,14 +54,22 @@
             </div>
             <div>
               <strong>Банковская операция</strong>
-              <p>Проверил, появилась ли связанная банковская операция. В этом прогоне её не было.</p>
+              <p>По найденному переводу искал соответствующую банковскую операцию.</p>
             </div>
           </div>
         </section>
         <section id="result">
           <h2>Вывод</h2>
-          <p><strong>Последнее подтверждённое состояние — подготовка выплаты.</strong> Приём чека зафиксирован. Банковская операция в пределах наблюдаемого прогона не появилась, поэтому результат выплаты остался неподтверждённым.</p>
-          <div class="case-note"><p>По этому прогону причина отсутствия операции осталась неизвестной.</p></div>
+          <p>Подтвердил приём чека и наличие внутреннего перевода. Дальше нужно исследовать переход от внутреннего перевода к банковской операции.</p>
+          <div class="case-note"><p><strong>Граница вывода.</strong> По одному прогону нельзя установить, успел ли уйти запрос в банк. Причина отсутствия записи и итог выплаты неизвестны.</p></div>
+        </section>
+        <section id="next">
+          <h2>Что проверил бы дальше</h2>
+          <ul>
+            <li>Уточнил бы допустимое время обработки и сопоставил временные метки с успешной выплатой на том же стенде.</li>
+            <li>По идентификатору исходной выплаты проверил бы, появилась ли операция позднее. Это помогло бы отличить задержку от остановки обработки.</li>
+            <li>В логах проверил бы отправку запроса и получение ответа отдельно. Если ответ есть, проследил бы, как система сохранила результат.</li>
+          </ul>
         </section>
         <div class="case-end">
           <p>Обезличенное описание коммерческого кейса.</p>

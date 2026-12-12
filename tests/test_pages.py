@@ -50,13 +50,21 @@ def test_headline_matches_experience_grade(open_page):
     assert "Junior QA Engineer" in body
     assert "Беларусь" in page.locator(".hero-portrait figcaption").inner_text()
     assert "Краснодар" not in body
-    assert "Добавил 20 сценариев к 13 существующим" in page.locator(".run-summary").inner_text()
+    summary = page.locator(".run-summary").inner_text()
+    assert "13 → 33" in summary and "Добавил 20 сценариев" in summary
+    assert "85 → 43–45 с" in summary and "100+" in summary
     assert "Middle QA Engineer" == page.locator(".role").inner_text()
-    hero_case = page.get_by_role("link", name="Кейс по выплатам")
-    first_case = page.locator(".case-card").first
-    assert hero_case.get_attribute("href") == first_case.get_attribute("href")
-    assert first_case.get_attribute("href").split("?")[0] == "cases/payout-investigation.html"
-    assert page.locator(".case-card").nth(1).get_attribute("href").split("?")[0] == "cases/api-regression.html"
+
+
+def test_hero_leads_to_api_and_payout_cases(open_page):
+    page = open_page("/")
+    hero_link = page.get_by_role("link", name="Смотреть кейсы")
+    assert hero_link.get_attribute("href") == "#case"
+    hero_link.click()
+    assert page.url.endswith("#case")
+    cases = page.locator("#case .case-card")
+    assert cases.nth(0).get_attribute("href").split("?")[0] == "cases/api-regression.html"
+    assert cases.nth(1).get_attribute("href").split("?")[0] == "cases/payout-investigation.html"
 
 
 def test_telegram_is_next_to_pdf_and_github_is_in_contacts(open_page):

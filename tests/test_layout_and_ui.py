@@ -48,3 +48,23 @@ def test_copy_email_button(page, open_page, context):
     expect(page.locator(".copy-status")).to_have_text("Email скопирован")
     assert page.evaluate("navigator.clipboard.readText()") == email
     assert page.locator(f"a[href='mailto:{email}']").count() >= 1, "email в кнопке и в mailto-ссылке различаются"
+
+
+@pytest.mark.parametrize("width,height", [(320, 640), (390, 844), (1440, 900)])
+def test_resume_and_contact_visible_together(page, open_page, width, height):
+    page.set_viewport_size({"width": width, "height": height})
+    open_page("/")
+    actions = page.locator(".hero-contact-actions")
+    download = actions.locator("a[download]")
+    telegram = actions.get_by_role("link", name="Написать в Telegram")
+    for action in (download, telegram):
+        expect(action).to_be_in_viewport(ratio=1)
+    assert abs(download.bounding_box()["y"] - telegram.bounding_box()["y"]) < 2
+
+
+def test_resume_download(page, open_page):
+    open_page("/")
+    with page.expect_download() as downloaded:
+        page.locator(".hero-contact-actions a[download]").click()
+    assert downloaded.value.suggested_filename == "Igor-Nitochkin-QA.pdf"
+    assert downloaded.value.path().read_bytes().startswith(b"%PDF-")
