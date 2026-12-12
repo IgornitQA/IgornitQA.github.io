@@ -2,15 +2,15 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Кейс Игоря Ниточкина: API-регресс с изолированными данными, Pydantic-контрактами, проверкой постусловий в БД и маскированием секретов в Allure.">
+  <meta name="description" content="В регрессе было 13 сценариев авторизации. Я добавил 20 автотестов на Python и расширил покрытие регистрации, проверки входных данных и удаления профиля.">
   <meta name="theme-color" content="#f4f5f6">
-  <meta property="og:title" content="Как я расширил API-регресс с 13 до 33 сценариев · Игорь Ниточкин">
-  <meta property="og:description" content="Как расширил проверки авторизации, регистрационного контекста и удаления профиля.">
+  <meta property="og:title" content="С 13 до 33 сценариев API-регресса · Игорь Ниточкин">
+  <meta property="og:description" content="В регрессе было 13 сценариев авторизации. Я добавил 20 автотестов на Python и расширил покрытие регистрации, проверки входных данных и удаления профиля.">
   <meta property="og:type" content="article">
   <link rel="canonical" href="https://igornitqa.github.io/cases/api-regression.html">
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=20261212-1"><script src="../script.js?v=20261129-2" defer></script>
-  <title>Как я расширил API-регресс с 13 до 33 сценариев · Игорь Ниточкин</title>
+  <link rel="stylesheet" href="../styles.css?v=20261212-2"><script src="../script.js?v=20261212-2" defer></script>
+  <title>С 13 до 33 сценариев API-регресса · Игорь Ниточкин</title>
 </head>
 <body class="case-page">
   <a class="skip-link" href="#main">К содержимому</a>
@@ -18,33 +18,20 @@
   <main id="main" class="wrap">
     <section class="case-hero" aria-labelledby="case-title">
       <a class="breadcrumb" href="../index.html#case">← К портфолио</a>
-      <p class="eyebrow">КЕЙС / АВТОМАТИЗАЦИЯ API</p>
-      <h1 id="case-title">Как я расширил API‑регресс с 13 до 33 сценариев<span class="name-dot">.</span></h1>
-      <p class="case-lead">Добавил 20 автотестов на Python. На примере удаления профиля покажу, как проверяю результат операции по ответу API и по записи в базе данных.</p>
-      <div class="case-meta"><div><span>ПРОЕКТ</span>QUGO · финтех</div><div><span>ПЕРИОД</span>Август 2026</div><div><span>ИНСТРУМЕНТЫ</span>Python · pytest · REST API · Pydantic · SQL · Allure</div></div>
+      <p class="eyebrow">АВТОМАТИЗАЦИЯ API</p>
+      <h1 id="case-title">С 13 до 33 сценариев API-регресса</h1>
+      <p class="case-lead">В регрессе было 13 сценариев авторизации. Я добавил 20 автотестов на Python и расширил покрытие регистрации, проверки входных данных и удаления профиля.</p>
+      <div class="case-meta">Python · pytest · SQL · Allure</div>
     </section>
-    <div class="article-layout">
-      <nav class="article-toc" aria-label="Содержание кейса"><a href="#context">01 · Задача</a><a href="#contribution">02 · Мой вклад</a><a href="#checks">03 · Как проверял</a><a href="#result">04 · Результат</a></nav>
-      <article class="case-article">
-        <section id="context"><h2>Задача</h2><p>В проекте уже было 13 API-сценариев авторизации. Я проверил, какие варианты входа они покрывают, и расширил регресс. В него вошли проверки регистрационных данных, валидации параметров и удаления профиля.</p></section>
-        <section id="contribution"><h2>Что сделал</h2>
-          <table class="case-table"><caption class="visually-hidden">Добавленные сценарии API-регресса по направлениям</caption><thead><tr><th scope="col">Направление</th><th scope="col">Что добавил</th><th scope="col">Сценарии</th></tr></thead><tbody><tr><td>Авторизация</td><td>Варианты входа с неверным номером телефона или кодом подтверждения.</td><td>4</td></tr><tr><td>Регистрация</td><td>Регистрационный контекст, обязательные поля, некорректные параметры, статусы доступа и отсутствующие данные.</td><td>15</td></tr><tr><td>Удаление профиля</td><td>Удаление одноразового пользователя с проверкой ожидаемого изменения данных в БД.</td><td>1</td></tr></tbody><tfoot><tr><td colspan="2">Всего новых сценариев</td><td>20</td></tr></tfoot></table>
-          <p>В существующих тестах обновил проверки сессий, токенов и профиля. Разделил API-клиенты, модели данных и проверки ответов, подготовил фикстуры для тестовых пользователей.</p>
-          <h3>Поддержка и диагностика</h3><ul><li>Использовал модели Pydantic и отдельные проверки контрактов ответов.</li><li>Добавил маскирование токенов, паролей и числовых OTP во вложениях Allure.</li><li>Связал API-проверки с тестовой документацией, обозначив границы автоматизированного покрытия.</li></ul>
-        </section>
-        <section id="checks"><h2>Как проверял результат</h2>
-          <p>При удалении профиля должен измениться номер телефона в БД. Я проверяю это отдельно от ответа API.</p>
-          <div class="test-flow" aria-label="Подготовка, действие и проверка результата"><div><small>01 / ПОДГОТОВКА</small><strong>Одноразовый пользователь</strong><p>Фикстура создаёт пользователя и проверяет, что его профиль доступен.</p></div><div><small>02 / ДЕЙСТВИЕ</small><strong>Запрос к API</strong><p>Тест получает OTP и выполняет запрос на удаление профиля.</p></div><div><small>03 / ПРОВЕРКА</small><strong>Ответ и состояние БД</strong><p>Проверяет ответ API и ожидаемое изменение телефона в базе.</p></div></div>
-          <p>Если API вернёт успешный ответ, а поле телефона сохранит старое значение, тест упадёт на проверке БД.</p>
-          <p>За очистку данных отвечает фикстура. Она удалит тестового пользователя, даже если сценарий прервётся до запроса на удаление.</p>
-        </section>
-        <section id="result"><h2>Что получилось</h2>
-          <p><strong>Набор вырос с 13 до 33 сценариев.</strong> Регресс охватил дополнительные варианты авторизации, регистрационный контекст и удаление профиля. Проверки стали учитывать контракты ответов и состояние данных, а подготовка пользователей — повторяемой.</p>
-          <div class="case-note"><p><strong>Область покрытия.</strong> Здесь описаны API-проверки авторизации и регистрационного контекста. Код подтверждения тест получает на стенде. Для проверки доставки сообщений и полного пути в интерфейсе нужны отдельные сценарии.</p></div>
-        </section>
-        <div class="case-end"><p>Кейс описывает личный вклад. Примеры обобщены без публикации закрытого кода, внутренних адресов и данных пользователей.</p><a class="button" href="../index.html#contact">Обсудить опыт <span aria-hidden="true">↗</span></a></div>
-      </article>
-    </div>
+    <section class="case-article case-brief" aria-labelledby="result">
+      <h2 id="result">Что теперь выявляет регресс</h2>
+      <p>При удалении профиля сервис может вернуть успешный ответ, даже если данные остались прежними. Один из новых тестов сверяет результат операции с записью в базе данных.</p>
+      <p>Если ответ API соответствует контракту, а данные в базе расходятся с ожидаемыми, тест фиксирует ошибку.</p>
+      <div class="case-end">
+        <a class="text-link" href="../index.html#case">Все кейсы <span aria-hidden="true">→</span></a>
+        <a class="button" href="../index.html#contact">Связаться со мной <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
   </main>
   <footer class="site-footer wrap"><p>© <span data-year>2026</span> Игорь Ниточкин</p><a href="../index.html">На главную ↗</a></footer>
 </body>

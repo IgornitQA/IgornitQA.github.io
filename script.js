@@ -48,5 +48,5 @@ if (!reduceMotion && "IntersectionObserver" in window) {
       observer.unobserve(entry.target);
     });
   }, { threshold: 0.35 });
-  document.querySelectorAll(".run-summary, .tc, .chain").forEach((element) => observer.observe(element));
+  document.querySelectorAll(".run-summary, .tc").forEach((element) => observer.observe(element));
 }
