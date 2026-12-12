@@ -36,7 +36,6 @@ def test_every_case_page_is_linked_from_main(open_page):
 
 
 ROLE = "Инженер по тестированию (Middle QA)"
-QA_STUDIO = "ручное тестирование (2025), автоматизация на Python (2026)."
 
 
 def test_headline_matches_experience_grade(open_page):
@@ -52,7 +51,7 @@ def test_headline_matches_experience_grade(open_page):
     assert "Краснодар" not in body
     summary = page.locator(".run-summary").inner_text()
     assert "13 → 33" in summary and "Добавил 20 сценариев" in summary
-    assert "85 → 43–45 с" in summary and "100+" in summary
+    assert "85 → 43–45 с" in summary and "200+" in summary
     assert "Middle QA Engineer" == page.locator(".role").inner_text()
 
 
@@ -76,17 +75,24 @@ def test_telegram_is_next_to_pdf_and_github_is_in_contacts(open_page):
     assert page.locator("#contact a[href='https://github.com/IgornitQA']").count() == 1
 
 
-def test_education_block_focuses_on_qa(open_page):
+def test_about_and_experience_are_concise(open_page):
     page = open_page("/")
-    block = page.locator("#education")
+    block = page.locator("#about")
+    assert block.locator("h2").inner_text() == "О себе"
+    assert "До IT работал фотографом" in block.inner_text()
+    assert "увлекаюсь боксом" in block.inner_text()
+    assert "За сутки самостоятельно протестировал" in page.locator("#experience").inner_text()
+    assert page.locator("#approach, #education").count() == 0
 
-    assert block.locator("h2").inner_text() == "Образование и развитие"
-    text = block.inner_text()
-    assert "QA Studio" in text
-    assert QA_STUDIO in text
-    assert "фриланс-фотографом" not in text
-    assert "ПУ-60" not in text
-    assert "секретарь-референт" not in text
+
+@pytest.mark.parametrize("path", PAGES)
+def test_public_copy_does_not_name_employer_or_training(open_page, path):
+    page = open_page(path)
+    text = page.content().lower()
+    if path == "/":
+        assert page.locator(".company h3").inner_text() == "Финтех-платформа"
+    assert "учебных примерах" not in text
+    assert "qa studio" not in text
 
 
 @pytest.mark.parametrize("path", PAGES)

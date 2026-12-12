@@ -35,10 +35,12 @@ def test_resume_copy_matches_site(open_page, base_url):
     assert location == "Беларусь" and location in flat
     assert "Краснодар" not in flat
     assert page.locator(".hero-focus").inner_text() in flat
-    assert "с 13 до 33 сценариев" in flat and "20 новых тестов" in flat
-    assert "с 85 до 43–45 секунд" in flat and "100+ тест-кейсов" in flat
+    assert "с 13 до 33 сценариев" in flat and "За сутки самостоятельно" in flat
+    assert "с 85 до 43–45 секунд" in flat and "200+ тест-кейсов" in flat
     assert "QA Automation Engineer" not in flat
-    assert "QA Studio · ручное тестирование (2025), автоматизация на Python (2026)." in flat
+    assert "QA Studio" not in flat and "Финтех-платформа для выплат" in flat
+    assert page.locator("#about p").inner_text() in flat
+    assert "без привязки к провайдеру" in flat
     assert "фриланс-фотографом" not in flat
     assert "ПУ-60" not in flat
     assert "секретарь-референт" not in flat
@@ -53,6 +55,10 @@ def test_resume_copy_matches_site(open_page, base_url):
         annotation.get_object().get("/A", {}).get("/URI")
         for annotation in reader.pages[0].get("/Annots", [])
     }
+    hh = page.locator("#contact a[href^='https://hh.ru/resume/']").get_attribute("href")
+    assert hh == "https://hh.ru/resume/38881c1aff109d8a0a0039ed1f4a6d58714e41"
+    assert hh in link_targets
+    assert not any(url and url.startswith("tel:") for url in link_targets)
     for case_path in case_paths:
         assert urljoin(canonical, case_path) in link_targets
     for selector in ("#contact .contact-primary", "#contact a[href^='mailto:']"):
