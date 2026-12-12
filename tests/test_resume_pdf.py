@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import io
 import re
+from urllib.parse import urljoin
 
 from pypdf import PdfReader
 
@@ -23,23 +24,39 @@ def test_resume_pdf_is_valid(page, base_url):
 
 def test_resume_copy_matches_site(open_page, base_url):
     page = open_page("/")
-    _, text = _resume_text(page, base_url)
+    reader, text = _resume_text(page, base_url)
     flat = re.sub(r"\s+", " ", text)
 
     role = page.locator(".hero-role").inner_text()
     location = page.locator(".hero-portrait figcaption").inner_text().split(" · ", 1)[0]
     assert role in flat
-    assert "Middle QA Engineer" in role
+    assert "Middle QA" in role
     assert len(flat.split()) <= 330, "PDF перегружен; оставьте подробности в кейсах"
     assert location == "Беларусь" and location in flat
     assert "Краснодар" not in flat
-    assert "добавил 20 сценариев к 13 существующим" in flat.lower()
+    assert page.locator(".hero-focus").inner_text() in flat
+    assert "с 13 до 33 сценариев" in flat and "20 новых тестов" in flat
+    assert "с 85 до 43–45 секунд" in flat and "100+ тест-кейсов" in flat
     assert "QA Automation Engineer" not in flat
-    assert "QA Studio: ручное тестирование (2025), автоматизация на Python (2026)." in flat
+    assert "QA Studio · ручное тестирование (2025), автоматизация на Python (2026)." in flat
     assert "фриланс-фотографом" not in flat
     assert "ПУ-60" not in flat
     assert "секретарь-референт" not in flat
     assert "github.com/IgornitQA" in flat or "IgornitQA" in flat
+
+    canonical = page.locator("link[rel='canonical']").get_attribute("href")
+    case_paths = [
+        page.locator(f'.case-card[href*="{slug}.html"]').get_attribute("href").split("?")[0]
+        for slug in ("api-regression", "happy-path-bot")
+    ]
+    link_targets = {
+        annotation.get_object().get("/A", {}).get("/URI")
+        for annotation in reader.pages[0].get("/Annots", [])
+    }
+    for case_path in case_paths:
+        assert urljoin(canonical, case_path) in link_targets
+    for selector in ("#contact .contact-primary", "#contact a[href^='mailto:']"):
+        assert page.locator(selector).first.get_attribute("href") in link_targets
 
 
 def test_resume_contacts_match_site(open_page, base_url):

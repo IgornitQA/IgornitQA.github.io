@@ -17,6 +17,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = [
     "/",
+    "/cases/payout-investigation.html",
     "/cases/api-regression.html",
     "/cases/ai-in-qa.html",
     "/cases/happy-path-bot.html",
